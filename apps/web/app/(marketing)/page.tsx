@@ -22,7 +22,7 @@ export default function MarketingPage() {
             <Button size="lg" className="hero-cta h-12 px-8 text-base shadow-lg shadow-primary/25 rounded-full" asChild>
               <Link href="/signup?role=recruiter">Hire Smarter <ChevronRight className="ml-2 size-4" /></Link>
             </Button>
-            <Button size="lg" variant="outline" className="hero-cta h-12 px-8 text-base bg-white/5 border-white/10 backdrop-blur-md rounded-full hover:bg-white/10" asChild>
+            <Button size="lg" variant="outline" className="hero-cta h-12 px-8 text-base text-white bg-white/5 border-white/20 backdrop-blur-md rounded-full hover:bg-white/10 hover:text-white" asChild>
               <Link href="/signup?role=candidate">Find Your Fit</Link>
             </Button>
           </div>
@@ -30,7 +30,7 @@ export default function MarketingPage() {
       </AuroraBackground>
 
       {/* How Matching Works */}
-      <section className="w-full bg-surface/50 py-24 backdrop-blur-3xl border-y border-white/5 relative z-10">
+      <section id="how-it-works" className="w-full scroll-mt-20 bg-surface/50 py-24 backdrop-blur-3xl border-y border-white/5 relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <div className="text-center mb-16">
             <h2 className="font-heading text-3xl md:text-4xl font-semibold">How matching works</h2>
@@ -72,7 +72,7 @@ export default function MarketingPage() {
       </section>
 
       {/* Feature Grid */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-24 space-y-32 relative z-10">
+      <section id="features" className="w-full max-w-6xl mx-auto scroll-mt-20 px-4 sm:px-8 py-24 space-y-32 relative z-10">
         
         {/* Feature 1: ATS Score */}
         <div className="feature-row grid md:grid-cols-2 gap-12 items-center">

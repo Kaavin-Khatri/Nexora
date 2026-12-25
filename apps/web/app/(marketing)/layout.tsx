@@ -4,9 +4,9 @@ import { FloatingNav } from "@/components/aceternity/floating-nav";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
-    { name: "Product", link: "#" },
-    { name: "Pricing", link: "#" },
-    { name: "Contact", link: "#" },
+    { name: "How it works", link: "/#how-it-works" },
+    { name: "Features", link: "/#features" },
+    { name: "Code", link: "https://github.com/Kaavin-Khatri/Nexora" },
   ];
 
   return (

@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     SUPABASE_SERVICE_ROLE_KEY: str | None = None
     SUPABASE_JWT_SECRET: str | None = None
     GROQ_API_KEY: str | None = None
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
     ALLOWED_ORIGINS: str = "http://localhost:3000"
     FASTEMBED_CACHE: str = ".fastembed_cache"
     SENTRY_DSN: str | None = None

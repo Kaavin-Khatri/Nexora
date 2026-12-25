@@ -19,7 +19,7 @@ For the living state of the codebase, see `codebase_audit.md`.
 ## Services
 - Supabase (Postgres + pgvector + Auth + Storage): project ref `vduadmxexdgkhmkxloyd`, region ap-south-1 (Mumbai), dashboard https://supabase.com/dashboard/project/vduadmxexdgkhmkxloyd — pgvector enabled
 - Supabase Auth: email/password provider, role captured at signup in user_metadata.role; **Confirm email OFF for dev (LAUNCH BLOCKER — re-enable in 15.1)**; web uses @supabase/ssr cookie-based sessions
-- Groq (LLM): key `nexora-dev`, model llama-3.3-70b-versatile via GROQ_MODEL. ALL Groq calls go through app/services/llm_client.py (the single gateway — no other file imports groq). Call inventory (FINAL 5): #1 resume structuring (resume_parser), #2 skill mining (skill_extractor), #3 job structuring (job_ingest), #4 gap analysis (cached, Phase 10), #5 interview questions (on-demand, Phase 10).
+- Groq (LLM): key `nexora-dev`, model openai/gpt-oss-120b via GROQ_MODEL. ALL Groq calls go through app/services/llm_client.py (the single gateway — no other file imports groq). Call inventory (FINAL 5): #1 resume structuring (resume_parser), #2 skill mining (skill_extractor), #3 job structuring (job_ingest), #4 gap analysis (cached, Phase 10), #5 interview questions (on-demand, Phase 10).
 - Supabase Storage: private bucket `resumes` — all access server-mediated via the service-role key (app/core/storage.py); files at {user_id}/{uuid}.{ext}; no public policies
 - Vercel: hosts apps/web production (https://nexora-web-amber.vercel.app)
 - Render: account ready, hosts apps/api (deploy in Phase 14.1)
@@ -46,7 +46,7 @@ Canonical names only — production values live in host dashboards, never in the
 | SUPABASE_SERVICE_ROLE_KEY | apps/api | YES | planned |
 | SUPABASE_JWT_SECRET | apps/api | YES | planned |
 | GROQ_API_KEY | apps/api | YES | planned |
-| GROQ_MODEL | apps/api | no (llama-3.3-70b-versatile) | planned |
+| GROQ_MODEL | apps/api | no (openai/gpt-oss-120b) | planned |
 | ALLOWED_ORIGINS | apps/api | no | ACTIVE (default `http://localhost:3000`) |
 | FASTEMBED_CACHE | apps/api | no | planned |
 | MATCH_W_SIM | apps/api | no (default 0.5) | ACTIVE (hybrid match weight: semantic similarity) |
@@ -209,7 +209,7 @@ CORS: CORSMiddleware reads ALLOWED_ORIGINS (comma-separated) via app/config.py s
 
 ## Decisions
 - Region ap-south-1 for lowest latency from India
-- Groq llama-3.3-70b-versatile, swappable in one line via GROQ_MODEL
+- Groq openai/gpt-oss-120b, swappable in one line via GROQ_MODEL
 - Port 5432 = migrations only; port 6543 pooler = runtime
 - pnpm workspace source of truth is pnpm-workspace.yaml (pnpm 11 ignores package.json `workspaces`)
 - dev:api runs the venv python directly (`--app-dir apps/api`) — no activation required
