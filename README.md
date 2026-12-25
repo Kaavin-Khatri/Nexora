@@ -1,6 +1,6 @@
 # Nexora: AI-Powered Talent Matchmaker
 
-![Hero Demo](/docs/assets/hero.gif)
+![Nexora home page](docs/assets/home.png)
 
 Nexora is an intelligent recruiting platform that evaluates candidates on substance over style. By leveraging deterministic ATS scoring, blank-first AI parsing, and a hybrid semantic matching engine, Nexora surfaces the best talent while remaining completely free to host and operate ($0 engineering).
 
@@ -51,8 +51,6 @@ A pure vector search would rank Candidate B higher despite them missing 80% of t
 
 Every score in Nexora is deterministically calculated and fully transparent. There is no black-box AI matching. 
 
-![Score Breakdown](/docs/assets/score_breakdown.png)
-
 The deterministic ATS scorer evaluates resumes on strict rules (Contact completeness, Section presence, Quantified bullets, Skill bands, Length bands, Action verbs). The breakdown is permanently attached to the resume, proving exactly how the score was derived.
 
 ## 📄 Blank-First Parsing
@@ -68,11 +66,11 @@ Nexora is designed to run entirely on free-tier cloud services.
 | **Vercel** | Next.js Frontend | Hobby limits | Edge caching and optimized static assets |
 | **Render** | FastAPI Backend | Spins down after 15m | UptimeRobot ping every 5 mins (`/health`) |
 | **Supabase** | DB, Auth, Storage | Pauses after 1 week | Ping `/health/db` before demos |
-| **Groq** | Llama 3.3 70B | Rate limits (RPM/RPD) | SlowAPI rate limiter + aggressive caching |
+| **Groq** | GPT-OSS 120B | Rate limits (RPM/RPD) | SlowAPI rate limiter + aggressive caching |
 
 ## 🚀 Local Run Guide
 
-Prerequisites: Node 20+, pnpm 9+, Python 3.11+.
+Prerequisites: Node 22+, pnpm 11, Python 3.11+.
 
 ### 1. Clone & Install
 ```powershell
@@ -102,11 +100,11 @@ pnpm dev:web
 ```
 *(The web app runs on `http://localhost:3000`.)*
 
----
+## Tests
 
-## 💼 Resume Bullets
+```bash
+cd apps/api
+pytest
+```
 
-- *Built a hybrid semantic matching engine (pgvector HNSW + weighted skill-overlap reranker) serving explainable per-application score breakdowns.*
-- *Engineered a deterministic ATS scoring pipeline using zero-shot LLM parsing with strict blank-first constraints to prevent hallucinated candidate data.*
-- *Designed a $0-cost monorepo stack orchestrating a Next.js (React 19) frontend, a FastAPI backend, and an in-memory 384-dimensional ONNX embedding model.*
-- *Implemented context-aware interview question generation by caching and diffing candidate resumes against job requirements via Groq.*
+The 37 tests need no database or keys. They cover ranking, ATS scoring and who can see whose data.

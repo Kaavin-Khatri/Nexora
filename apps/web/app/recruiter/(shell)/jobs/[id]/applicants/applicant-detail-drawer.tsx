@@ -76,6 +76,9 @@ export function ApplicantDetailDrawer({
   onOpenChange: (open: boolean) => void;
   onUpdateStatus?: (appId: string, status: string) => void;
 }) {
+  // Hooks must run on every render, so this stays above the early return.
+  const reduceMotion = useReducedMotionSafe();
+
   if (!applicant) {
     return <Sheet open={open} onOpenChange={onOpenChange} />;
   }
@@ -85,7 +88,6 @@ export function ApplicantDetailDrawer({
   const hasContact = c.name || c.email || c.phone || c.location;
 
   const allowedNext = TRANSITION_MAP[applicant.status] || [];
-  const reduceMotion = useReducedMotionSafe();
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
